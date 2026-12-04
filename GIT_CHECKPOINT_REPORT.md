@@ -49,6 +49,51 @@ Scanned `frontend-game/src/**/*.{ts,tsx}` for `API_KEY`, `SECRET`, `PASSWORD`, `
 
 ---
 
-## Checkpoint 2 — Visual Redesign (pending — written after all changes complete)
+## Checkpoint 2 — Visual Redesign
 
-See bottom of this file after implementation.
+### Branch
+`game-v2` on `https://github.com/hrdkkmr/Akiris-digital-twin.git`
+
+### Commit Hash
+`6397fb3`
+
+### Push Status
+**SUCCEEDED** — `aa24354..6397fb3 HEAD -> game-v2`
+
+### Files Changed (25 files, 2253 insertions / 746 deletions)
+**New files:**
+- `frontend-game/src/screens/SupervisorRoom.tsx`
+- `docs/REFERENCE_VISUAL_ANALYSIS.md`
+- `docs/VISUAL_DESIGN_SYSTEM.md`
+- `docs/SUPERVISOR_ROOM_DESIGN.md`
+- `docs/CCTV_IMPLEMENTATION.md`
+- `docs/ASSET_MANIFEST.md`
+- `docs/PHASE_2_VISUAL_REDESIGN_REPORT.md`
+- `GIT_CHECKPOINT_REPORT.md`
+
+**Modified files:**
+- `frontend-game/tailwind.config.js` (warm colour palette + amber accents)
+- `frontend-game/src/index.css`
+- `frontend-game/src/App.tsx` (supervisor screen added)
+- `frontend-game/src/game/types/index.ts` ('supervisor' screen ID added)
+- `frontend-game/src/screens/MenuScreen.tsx`
+- `frontend-game/src/screens/ControlRoom.tsx`
+- `frontend-game/src/screens/MissionSelectScreen.tsx`
+- `frontend-game/src/screens/MissionCompleteScreen.tsx`
+- `frontend-game/src/screens/SettingsScreen.tsx`
+- `frontend-game/src/screens/ScenarioSelectScreen.tsx`
+- `frontend-game/src/components/game/factory/FactoryFloor.tsx`
+- `frontend-game/src/components/game/factory/StationTile.tsx`
+- `frontend-game/src/components/cctv/CCTVFeed.tsx`
+- `frontend-game/src/components/cctv/scenes/WeldingScene.tsx`
+- `frontend-game/src/components/cctv/scenes/PaintScene.tsx`
+- `frontend-game/src/components/cctv/scenes/AssemblyScene.tsx`
+- `frontend-game/src/components/cctv/scenes/ConveyorScene.tsx`
+
+### Excluded Files
+Same as Checkpoint 1. No secrets found. No unrelated files included.
+
+### Build Verification
+- TypeScript: 0 errors
+- Production build: 8.12s, 403KB index.js (gzip 101KB)
+
