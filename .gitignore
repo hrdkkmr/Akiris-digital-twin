@@ -1,0 +1,47 @@
+# ============================================================
+# AKIRIS: Digital Twin V2 — Root .gitignore
+# ============================================================
+
+# Node / build artefacts
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+
+# Environment secrets
+.env
+.env.*
+*.env
+*.env.*
+
+# Nested git repos (tracked separately)
+digital-twin/
+
+# Claude internal
+.claude/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.db
+*.db-*
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Archive (old competition files — large binaries)
+archive/
+
+# Logs
+*.log
+npm-debug.log*

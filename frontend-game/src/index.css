@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-game-bg text-text-primary font-body;
+    overflow-x: hidden;
+  }
+
+  /* Thin dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-game-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted/40;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1E293B transparent;
+  }
+}
+
+/* ── Utility classes ─────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  .font-body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Conveyor belt animation (used in FactoryFloor zone rows) */
+  .conveyor-animated {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 20px,
+      rgba(99, 102, 241, 0.08) 20px,
+      rgba(99, 102, 241, 0.08) 22px
+    );
+    animation: conveyorMove 2s linear infinite;
+  }
+
+  /* Status glow utilities */
+  .glow-ok {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+
+  .glow-warning {
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+  }
+
+  .glow-critical {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+  }
+
+  .glow-repair {
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+  }
+
+  /* Scan line overlay for cinematic effect */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Chromatic aberration text effect for titles */
+  .text-glitch {
+    text-shadow:
+      -1px 0 rgba(99, 102, 241, 0.6),
+      1px 0 rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────── */
+@keyframes conveyorMove {
+  from { background-position-x: 0; }
+  to   { background-position-x: 44px; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes repairSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Component styles ────────────────────────────────────────────── */
+@layer components {
+  /* Game panel card */
+  .panel-card {
+    @apply bg-game-panel border border-game-border rounded-xl overflow-hidden;
+  }
+
+  /* HUD metric block */
+  .hud-metric {
+    @apply flex flex-col items-center px-3;
+  }
+
+  .hud-metric-label {
+    @apply text-[9px] font-mono tracking-widest text-text-muted uppercase;
+  }
+
+  .hud-metric-value {
+    @apply text-sm font-display font-bold text-text-primary leading-tight;
+  }
+
+  /* Status indicator dot */
+  .status-dot {
+    @apply inline-block size-2 rounded-full flex-shrink-0;
+  }
+
+  .status-dot-ok       { @apply bg-status-ok; }
+  .status-dot-warning  { @apply bg-status-warning; animation: statusPulse 1.5s ease-in-out infinite; }
+  .status-dot-critical { @apply bg-status-critical; animation: statusPulse 0.8s ease-in-out infinite; }
+  .status-dot-repair   { @apply bg-status-repair; }
+  .status-dot-offline  { @apply bg-text-muted/40; }
+}
