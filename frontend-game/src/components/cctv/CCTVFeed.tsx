@@ -57,7 +57,7 @@ function SensorStrip({ station }: { station: StationState }) {
   if (displaySensors.length === 0) {
     return (
       <div className="flex items-center gap-2">
-        <span className="text-[9px] font-mono text-slate-600 uppercase tracking-wider">No sensor data</span>
+        <span className="text-[9px] font-mono text-text-muted uppercase tracking-wider">No sensor data</span>
       </div>
     );
   }
@@ -83,11 +83,11 @@ function SensorStrip({ station }: { station: StationState }) {
               }}
             />
             <div className="flex flex-col leading-none">
-              <span className="text-[8px] font-mono text-slate-500 uppercase tracking-wider">
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-wider">
                 {sensor.name}
               </span>
               <span className="text-[9px] font-mono font-bold" style={{ color: textColor }}>
-                {sensor.value.toFixed(1)}<span className="text-slate-600">{sensor.unit}</span>
+                {sensor.value.toFixed(1)}<span className="text-text-muted">{sensor.unit}</span>
               </span>
             </div>
           </div>
@@ -105,7 +105,7 @@ function HealthBar({ health, status }: { health: number; status: StationState['s
 
   return (
     <div className="flex items-center gap-2">
-      <div className="relative w-20 h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+      <div className="relative w-20 h-2 rounded-full bg-game-bg overflow-hidden border border-game-border">
         <div
           className="absolute left-0 top-0 h-full rounded-full transition-all duration-500"
           style={{
@@ -204,8 +204,8 @@ export function CCTVFeed(): React.ReactElement | null {
     zone === 'paint' ? 'PAINT ZONE' : 'FINAL ASSEMBLY';
 
   const outerGlow = station
-    ? `0 0 0 1px #0F1A2A, 0 0 40px ${statusColors.glow}, 0 0 80px rgba(0,0,0,0.9)`
-    : '0 0 0 1px #0F1A2A, 0 0 40px rgba(0,0,0,0.9)';
+    ? `0 0 0 1px #3D3425, 0 0 40px ${statusColors.glow}, 0 0 80px rgba(0,0,0,0.9)`
+    : '0 0 0 1px #3D3425, 0 0 40px rgba(0,0,0,0.9)';
 
   return (
     <AnimatePresence>
@@ -227,7 +227,7 @@ export function CCTVFeed(): React.ReactElement | null {
           className="relative flex flex-col overflow-hidden rounded-xl"
           style={{
             width: 'min(760px, 95vw)',
-            background: '#050912',
+            background: '#100E08',
             border: `1px solid ${statusColors.dim}`,
             boxShadow: outerGlow,
           }}
@@ -236,7 +236,7 @@ export function CCTVFeed(): React.ReactElement | null {
           {/* ── Top bar ─────────────────────────────────── */}
           <div
             className="flex items-center justify-between px-4 py-2 flex-shrink-0"
-            style={{ background: '#080C18', borderBottom: `1px solid #0F1A2A` }}
+            style={{ background: '#1C1612', borderBottom: `1px solid #3D3425` }}
           >
             {/* Left cluster */}
             <div className="flex items-center gap-3">
@@ -252,17 +252,17 @@ export function CCTVFeed(): React.ReactElement | null {
                 <span className="text-[9px] font-mono font-bold text-red-400 tracking-widest">LIVE</span>
               </div>
 
-              <div className="w-px h-3 bg-slate-800" />
+              <div className="w-px h-3 bg-game-elevated" />
 
               {/* Camera ID */}
-              <span className="text-[10px] font-mono text-slate-400 tracking-widest">
+              <span className="text-[10px] font-mono text-text-muted tracking-widest">
                 CAM-{cameraStationId}
               </span>
 
-              <div className="w-px h-3 bg-slate-800" />
+              <div className="w-px h-3 bg-game-elevated" />
 
               {/* Zone label */}
-              <span className="text-[9px] font-mono text-slate-500 tracking-wider hidden sm:block">
+              <span className="text-[9px] font-mono text-text-muted tracking-wider hidden sm:block">
                 {zoneLabel}
               </span>
             </div>
@@ -280,11 +280,11 @@ export function CCTVFeed(): React.ReactElement | null {
             {/* Right cluster */}
             <div className="flex items-center gap-3">
               {/* Game clock */}
-              <span className="text-[9px] font-mono text-slate-500 tabular-nums tracking-wider">
+              <span className="text-[9px] font-mono text-text-muted tabular-nums tracking-wider">
                 {formatGameTime(displayTime)}
               </span>
 
-              <div className="w-px h-3 bg-slate-800" />
+              <div className="w-px h-3 bg-game-elevated" />
 
               {/* Status badge */}
               <div
@@ -306,7 +306,7 @@ export function CCTVFeed(): React.ReactElement | null {
               {/* Close button */}
               <button
                 onClick={closeCamera}
-                className="flex items-center justify-center size-6 rounded text-slate-500 hover:text-white hover:bg-slate-800 transition-colors"
+                className="flex items-center justify-center size-6 rounded text-text-muted hover:text-white hover:bg-game-elevated transition-colors"
                 aria-label="Close camera"
               >
                 <X size={12} />
@@ -317,7 +317,7 @@ export function CCTVFeed(): React.ReactElement | null {
           {/* ── Main feed area ──────────────────────────── */}
           <div
             className="relative flex items-center"
-            style={{ background: '#040810', minHeight: 300 }}
+            style={{ background: '#100E08', minHeight: 300 }}
           >
             <Scanlines />
             <CRTVignette />
@@ -327,7 +327,7 @@ export function CCTVFeed(): React.ReactElement | null {
               onClick={() => prev && openCamera(prev)}
               disabled={!prev}
               className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center size-8 rounded
-                         bg-black/60 border border-slate-800 text-slate-500 hover:text-white hover:border-slate-600
+                         bg-black/60 border border-game-border text-text-muted hover:text-text-primary hover:border-accent/40
                          disabled:opacity-20 disabled:cursor-not-allowed transition-all"
               aria-label="Previous station"
             >
@@ -338,7 +338,7 @@ export function CCTVFeed(): React.ReactElement | null {
               onClick={() => next && openCamera(next)}
               disabled={!next}
               className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center size-8 rounded
-                         bg-black/60 border border-slate-800 text-slate-500 hover:text-white hover:border-slate-600
+                         bg-black/60 border border-game-border text-text-muted hover:text-text-primary hover:border-accent/40
                          disabled:opacity-20 disabled:cursor-not-allowed transition-all"
               aria-label="Next station"
             >
@@ -346,14 +346,14 @@ export function CCTVFeed(): React.ReactElement | null {
             </button>
 
             {/* Corner overlays */}
-            <div className="absolute top-2 left-10 z-20 text-[8px] font-mono text-slate-700 select-none pointer-events-none">
+            <div className="absolute top-2 left-10 z-20 text-[8px] font-mono text-text-muted/50 select-none pointer-events-none">
               {String(Math.floor(displayTime / 60) % 24).padStart(2, '0')}:
               {String(Math.floor(displayTime % 60)).padStart(2, '0')}:00
             </div>
-            <div className="absolute top-2 right-10 z-20 text-[8px] font-mono text-slate-700 select-none pointer-events-none">
+            <div className="absolute top-2 right-10 z-20 text-[8px] font-mono text-text-muted/50 select-none pointer-events-none">
               CH:{cameraStationId} ■ REC
             </div>
-            <div className="absolute bottom-2 left-10 z-20 text-[8px] font-mono text-slate-700 select-none pointer-events-none">
+            <div className="absolute bottom-2 left-10 z-20 text-[8px] font-mono text-text-muted/50 select-none pointer-events-none">
               AKIRIS CCTV v2.4 / {archetype.toUpperCase().replace('_', ' ')}
             </div>
             <div className="absolute bottom-2 right-10 z-20">
@@ -371,7 +371,7 @@ export function CCTVFeed(): React.ReactElement | null {
                 <SceneRouter station={station} archetype={archetype as StationArchetype} />
               ) : (
                 <div className="flex items-center justify-center w-full h-full">
-                  <span className="text-[11px] font-mono text-slate-700 tracking-widest">
+                  <span className="text-[11px] font-mono text-text-muted/50 tracking-widest">
                     NO SIGNAL
                   </span>
                 </div>
@@ -382,29 +382,29 @@ export function CCTVFeed(): React.ReactElement | null {
           {/* ── Bottom stats bar ────────────────────────── */}
           <div
             className="flex items-center gap-0 flex-shrink-0"
-            style={{ background: '#060B14', borderTop: '1px solid #0F1A2A' }}
+            style={{ background: '#1C1612', borderTop: '1px solid #3D3425' }}
           >
             {/* Health */}
-            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-slate-900">
-              <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">Health</span>
+            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-game-border">
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Health</span>
               {station ? (
                 <HealthBar health={station.health} status={station.status} />
               ) : (
-                <span className="text-[9px] font-mono text-slate-700">———</span>
+                <span className="text-[9px] font-mono text-text-muted/50">———</span>
               )}
             </div>
 
             {/* Utilization */}
-            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-slate-900">
-              <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">Utilization</span>
-              <span className="text-[10px] font-mono font-bold text-slate-300 tabular-nums">
+            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-game-border">
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Utilization</span>
+              <span className="text-[10px] font-mono font-bold text-text-secondary tabular-nums">
                 {station ? `${Math.round(station.utilization * 100)}%` : '———'}
               </span>
             </div>
 
             {/* Wear */}
-            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-slate-900">
-              <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">Wear</span>
+            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-game-border">
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Wear</span>
               <span
                 className="text-[10px] font-mono font-bold tabular-nums"
                 style={{
@@ -418,8 +418,8 @@ export function CCTVFeed(): React.ReactElement | null {
             </div>
 
             {/* Anomaly */}
-            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-slate-900">
-              <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">Anomaly</span>
+            <div className="flex flex-col gap-1 px-4 py-2.5 border-r border-game-border">
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Anomaly</span>
               <span
                 className="text-[10px] font-mono font-bold tabular-nums"
                 style={{
@@ -434,11 +434,11 @@ export function CCTVFeed(): React.ReactElement | null {
 
             {/* Sensor readings — takes remaining space */}
             <div className="flex flex-col gap-1 px-4 py-2.5 flex-1 min-w-0">
-              <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">Sensors</span>
+              <span className="text-[8px] font-mono text-text-muted uppercase tracking-widest">Sensors</span>
               {station ? (
                 <SensorStrip station={station} />
               ) : (
-                <span className="text-[9px] font-mono text-slate-700">No data</span>
+                <span className="text-[9px] font-mono text-text-muted/50">No data</span>
               )}
             </div>
           </div>

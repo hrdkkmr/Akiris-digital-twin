@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   AlertTriangle, BookOpenCheck, Monitor, Video,
   Activity, Search, DollarSign, TrendingUp, Layers,
-  Tv2, ChevronRight,
+  Tv2, ChevronRight, Building2,
 } from 'lucide-react';
 import { useGameLoop } from '../game/hooks/useGameLoop';
 import { useGameStore } from '../game/state/gameStore';
@@ -345,6 +345,16 @@ export function ControlRoom() {
                 {tab.label}
               </button>
             ))}
+            {/* Supervisor Room quick access */}
+            <div className="ml-auto flex items-center pr-2">
+              <button
+                onClick={() => navigateTo('supervisor')}
+                className="flex items-center gap-1.5 px-3 py-1.5 my-1 rounded border border-accent/40 bg-accent/10 text-accent-bright text-[10px] font-mono font-semibold tracking-wider hover:bg-accent/20 transition-colors"
+              >
+                <Building2 size={10} />
+                SUPERVISOR ROOM
+              </button>
+            </div>
           </div>
 
           {/* Central content area */}

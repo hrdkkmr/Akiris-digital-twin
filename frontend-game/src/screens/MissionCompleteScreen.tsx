@@ -38,10 +38,10 @@ const RANK_STYLES: Record<string, RankStyle> = {
   },
   B: {
     label: 'B',
-    textClass: 'text-blue-400',
-    borderClass: 'border-blue-500/60',
-    bgClass: 'bg-blue-900/20',
-    shadowClass: 'shadow-[0_0_16px_rgba(59,130,246,0.25)]',
+    textClass: 'text-accent-bright',
+    borderClass: 'border-accent/60',
+    bgClass: 'bg-accent/10',
+    shadowClass: 'shadow-glow-accent',
   },
   C: {
     label: 'C',
@@ -105,7 +105,7 @@ export function MissionCompleteScreen() {
   const { vehiclesCompleted, vehiclesByQuality, currentFPY } = production;
   const qualityRows: Array<{ label: string; count: number; colorClass: string }> = [
     { label: 'Grade A', count: vehiclesByQuality.A ?? 0, colorClass: 'text-status-ok' },
-    { label: 'Grade B', count: vehiclesByQuality.B ?? 0, colorClass: 'text-blue-400' },
+    { label: 'Grade B', count: vehiclesByQuality.B ?? 0, colorClass: 'text-accent-bright' },
     { label: 'Grade C', count: vehiclesByQuality.C ?? 0, colorClass: 'text-status-warning' },
     { label: 'Defective', count: vehiclesByQuality.defective ?? 0, colorClass: 'text-status-critical' },
   ];
@@ -312,7 +312,7 @@ export function MissionCompleteScreen() {
                       transition={{ delay: 0.65 + qualityRows.indexOf(row) * 0.06, duration: 0.5, ease: 'easeOut' }}
                       className={`h-full rounded-full ${
                         row.label === 'Grade A' ? 'bg-status-ok' :
-                        row.label === 'Grade B' ? 'bg-blue-400' :
+                        row.label === 'Grade B' ? 'bg-accent' :
                         row.label === 'Grade C' ? 'bg-status-warning' :
                                                   'bg-status-critical'
                       }`}

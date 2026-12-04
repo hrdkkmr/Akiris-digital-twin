@@ -31,7 +31,7 @@ function ArchetypeIcon({ archetype, size = 14 }: { archetype: StationArchetype; 
 // ── Status colors ─────────────────────────────────────────────
 
 const STATUS_BORDER: Record<StationStatus, string> = {
-  ok:        'border-blue-900/60',
+  ok:        'border-status-ok/30',
   warning:   'border-status-warning/60',
   critical:  'border-status-critical/60',
   offline:   'border-game-border/40',
@@ -47,7 +47,7 @@ const STATUS_BG: Record<StationStatus, string> = {
 };
 
 const STATUS_ICON_COLOR: Record<StationStatus, string> = {
-  ok:        'text-accent/70',
+  ok:        'text-status-ok/70',
   warning:   'text-status-warning',
   critical:  'text-status-critical',
   offline:   'text-text-muted',
@@ -126,11 +126,18 @@ function FullTile({ station, config, isSelected, onSelect, hasIncident }: {
         ${STATUS_BG[station.status]}
         ${STATUS_BORDER[station.status]}
         ${STATUS_GLOW[station.status]}
-        ${isSelected ? 'ring-2 ring-accent ring-offset-1 ring-offset-game-bg' : ''}
+        ${isSelected ? 'ring-2 ring-accent ring-offset-1 ring-offset-game-bg shadow-glow-accent' : ''}
         shadow-tile hover:shadow-tile-hover
       `}
       layout
     >
+      {/* 3D box effect — right/bottom darker edges */}
+      <div className="absolute inset-0 rounded-lg pointer-events-none"
+        style={{
+          boxShadow: 'inset -2px -3px 0 rgba(0,0,0,0.4), inset 2px 2px 0 rgba(255,255,255,0.03)',
+        }}
+      />
+
       {/* Top — icon + status dot */}
       <div className="flex items-start justify-between px-2 pt-2 pb-1">
         <span className={STATUS_ICON_COLOR[station.status]}>

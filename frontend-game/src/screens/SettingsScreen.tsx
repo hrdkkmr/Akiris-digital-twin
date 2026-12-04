@@ -23,15 +23,17 @@ export function SettingsScreen() {
 
   return (
     <div className="min-h-screen bg-game-bg text-text-primary p-6">
-      <div className="max-w-lg mx-auto">
+      {/* Scanline overlay */}
+      <div className="fixed inset-0 bg-scanline opacity-10 pointer-events-none z-0" />
+      <div className="max-w-lg mx-auto relative z-10">
         <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => navigateTo('menu')}
-            className="p-2 rounded-lg border border-game-border hover:border-accent/30 hover:bg-game-hover text-text-muted hover:text-text-primary transition-all"
+            className="p-2 rounded-lg border border-game-border hover:border-accent/50 hover:bg-game-hover text-text-muted hover:text-accent-bright transition-all"
           >
             <ChevronLeft size={16} />
           </button>
-          <h1 className="text-2xl font-display font-black tracking-wider">SETTINGS</h1>
+          <h1 className="text-2xl font-display font-black tracking-wider text-text-primary">SETTINGS</h1>
         </div>
 
         <div className="space-y-4">
@@ -56,6 +58,7 @@ export function SettingsScreen() {
               <button
                 onClick={handleToggleDebug}
                 className={`relative w-10 h-6 rounded-full transition-colors ${debugUnlocked ? 'bg-accent' : 'bg-game-elevated border border-game-border'}`}
+                style={debugUnlocked ? {} : {}}
               >
                 <div className={`absolute top-1 size-4 rounded-full bg-white transition-all ${debugUnlocked ? 'left-5' : 'left-1'}`} />
               </button>

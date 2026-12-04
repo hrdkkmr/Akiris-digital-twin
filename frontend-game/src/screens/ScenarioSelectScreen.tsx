@@ -43,7 +43,7 @@ function DifficultyDots({ n, max = 5 }: { n: number; max?: number }) {
         <span
           key={i}
           className="inline-block size-1.5 rounded-full"
-          style={{ backgroundColor: i < filled ? color : '#1E2D4A' }}
+          style={{ backgroundColor: i < filled ? color : '#3D3425' }}
         />
       ))}
     </div>
@@ -369,7 +369,7 @@ function ScenarioCard({
       {/* Left color stripe */}
       <div
         className="absolute left-0 top-0 bottom-0 w-0.5"
-        style={{ backgroundColor: completed ? '#10B981' : unlocked ? color : '#1E2D4A' }}
+        style={{ backgroundColor: completed ? '#10B981' : unlocked ? color : '#3D3425' }}
       />
 
       <div className="pl-4 pr-4 py-4">

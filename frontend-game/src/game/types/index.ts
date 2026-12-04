@@ -348,7 +348,7 @@ export interface JournalEntry {
 
 export type GameScreenId =
   | 'intro' | 'menu' | 'mission_select' | 'scenario_select' | 'settings'
-  | 'game' | 'game_over' | 'mission_complete' | 'factory_overview';
+  | 'game' | 'game_over' | 'mission_complete' | 'factory_overview' | 'supervisor';
 
 export interface GameSession {
   id: string;

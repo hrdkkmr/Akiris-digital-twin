@@ -100,17 +100,20 @@ export function MissionSelectScreen() {
 
   return (
     <div className="min-h-screen bg-game-bg text-text-primary p-6">
+      {/* Scanline overlay */}
+      <div className="fixed inset-0 bg-scanline opacity-10 pointer-events-none z-0" />
+
       {/* Header */}
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto relative z-10">
         <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => navigateTo('menu')}
-            className="p-2 rounded-lg border border-game-border hover:border-accent/30 hover:bg-game-hover text-text-muted hover:text-text-primary transition-all"
+            className="p-2 rounded-lg border border-game-border hover:border-accent/50 hover:bg-game-hover text-text-muted hover:text-accent-bright transition-all"
           >
             <ChevronLeft size={16} />
           </button>
           <div>
-            <h1 className="text-2xl font-display font-black tracking-wider">MISSION SELECT</h1>
+            <h1 className="text-2xl font-display font-black tracking-wider text-text-primary">MISSION SELECT</h1>
             <p className="text-sm font-mono text-text-muted">
               {progress.completedMissions.length} / {MISSIONS.length} completed
             </p>
@@ -132,7 +135,7 @@ export function MissionSelectScreen() {
                 className={`
                   relative rounded-2xl border overflow-hidden transition-all
                   ${unlocked
-                    ? 'border-game-border hover:border-opacity-60 cursor-pointer hover:bg-game-hover/40'
+                    ? 'border-game-border hover:border-accent/60 cursor-pointer hover:bg-game-hover/40'
                     : 'border-game-border/40 opacity-50 cursor-not-allowed'
                   }
                   bg-game-panel
@@ -178,7 +181,7 @@ export function MissionSelectScreen() {
                       <InfoChip icon={<Clock size={10} />} label={m.duration} />
                       <InfoChip icon={<DollarSign size={10} />} label={formatMoney(m.startCapital, true)} />
                       {m.id === 'mission1' && unlocked && (
-                        <span className="ml-auto flex items-center gap-1.5 px-3 py-1 rounded-lg bg-accent/15 border border-accent/30 text-accent-bright text-xs font-mono font-bold">
+                        <span className="ml-auto flex items-center gap-1.5 px-3 py-1 rounded-lg bg-accent/15 border border-accent/50 text-accent-bright text-xs font-mono font-bold shadow-glow-accent">
                           <Play size={10} />
                           PLAY
                         </span>

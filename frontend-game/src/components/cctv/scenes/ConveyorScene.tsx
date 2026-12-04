@@ -68,7 +68,7 @@ function ConveyorBelt({ active }: { active: boolean }) {
       />
       {active && (
         <ellipse cx={36} cy={151} rx={5} ry={8}
-          fill="none" stroke="#3B82F6" strokeWidth="1.5"
+          fill="none" stroke="#C87A18" strokeWidth="1.5"
           style={{ animation: 'wheel-spin 0.6s linear infinite', transformOrigin: '36px 151px' }}
         />
       )}
@@ -79,7 +79,7 @@ function ConveyorBelt({ active }: { active: boolean }) {
       />
       {active && (
         <ellipse cx={364} cy={151} rx={5} ry={8}
-          fill="none" stroke="#3B82F6" strokeWidth="1.5"
+          fill="none" stroke="#C87A18" strokeWidth="1.5"
           style={{ animation: 'wheel-spin 0.6s linear infinite', transformOrigin: '364px 151px' }}
         />
       )}
@@ -246,18 +246,19 @@ export function ConveyorScene({ station }: ConveyorSceneProps): React.ReactEleme
 
       <defs>
         <pattern id="floor-grid-c" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0D1520" strokeWidth="0.5" />
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1C1612" strokeWidth="0.5" />
         </pattern>
         <clipPath id="conveyor-clip">
           <rect x={30} y={80} width={340} height={120} />
         </clipPath>
       </defs>
 
-      {/* Floor grid */}
-      <rect width="400" height="260" fill="url(#floor-grid-c)" opacity="0.5" />
+      {/* Warm dark floor */}
+      <rect width="400" height="260" fill="#100E08" />
+      <rect width="400" height="260" fill="url(#floor-grid-c)" opacity="0.6" />
 
       {/* Zone label */}
-      <text x="8" y="16" fill="#1E3A5A" fontSize="8" fontFamily="monospace" fontWeight="bold" letterSpacing="2">
+      <text x="8" y="16" fill="#3D3425" fontSize="8" fontFamily="monospace" fontWeight="bold" letterSpacing="2">
         BODY SHOP / ALIGNMENT
       </text>
 
@@ -271,7 +272,7 @@ export function ConveyorScene({ station }: ConveyorSceneProps): React.ReactEleme
       {active && [100, 180, 260, 340].map((ax) => (
         <path key={ax}
           d={`M ${ax},148 L ${ax + 8},151 L ${ax},154 Z`}
-          fill="#1A3050" opacity="0.5"
+          fill="#C87A18" opacity="0.4"
         />
       ))}
 
@@ -330,31 +331,31 @@ export function ConveyorScene({ station }: ConveyorSceneProps): React.ReactEleme
       {active && (
         <g>
           <rect x={320} y={56} width={60} height={22} rx={3}
-            fill="#040810" stroke={isWarning ? '#F59E0B' : '#1E3A5A'} strokeWidth="1"
+            fill="#100E08" stroke={isWarning ? '#F59E0B' : '#3D3425'} strokeWidth="1"
           />
-          <text x={350} y={65} fill={isWarning ? '#F59E0B' : '#1E3A5A'}
+          <text x={350} y={65} fill={isWarning ? '#F59E0B' : '#6B5F42'}
             fontSize="6" fontFamily="monospace" textAnchor="middle">
             BELT SPD
           </text>
-          <text x={350} y={74} fill={isWarning ? '#FCD34D' : '#2A5080'}
+          <text x={350} y={74} fill={isWarning ? '#FCD34D' : '#C87A18'}
             fontSize="8" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
             {isWarning ? '0.4 m/s' : '0.8 m/s'}
           </text>
         </g>
       )}
 
-      {/* Health bar */}
-      <rect x={40} y={240} width={320} height={4} rx={2} fill="#0A1018" />
+      {/* Health bar — warm */}
+      <rect x={40} y={240} width={320} height={4} rx={2} fill="#100E08" stroke="#3D3425" strokeWidth="0.5" />
       <rect x={40} y={240}
         width={Math.max(0, (station.health / 100) * 320)}
         height={4} rx={2}
-        fill={station.health > 65 ? '#10B981' : station.health > 35 ? '#F59E0B' : '#EF4444'}
-        opacity="0.8"
+        fill={station.health > 65 ? '#22C55E' : station.health > 35 ? '#F59E0B' : '#EF4444'}
+        opacity="0.85"
       />
-      <text x={40}  y={255} fill="#1E3A5A" fontSize="7" fontFamily="monospace">
+      <text x={40}  y={255} fill="#3D3425" fontSize="7" fontFamily="monospace">
         HEALTH {Math.round(station.health)}%
       </text>
-      <text x={360} y={255} fill="#1E3A5A" fontSize="7" fontFamily="monospace" textAnchor="end">
+      <text x={360} y={255} fill="#3D3425" fontSize="7" fontFamily="monospace" textAnchor="end">
         WEAR {Math.round(station.wear * 100)}%
       </text>
     </svg>

@@ -72,11 +72,11 @@ function ZoneRow({ zoneKey, stationConfigs, stationMap, selectedId, onSelect, co
       className="rounded-xl border border-game-border bg-game-panel/40 overflow-hidden"
     >
       {/* Zone header */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-game-border">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-game-border bg-game-panel/60">
         <div className="flex items-center gap-3">
           <div
-            className="w-1 h-6 rounded-full"
-            style={{ backgroundColor: zone.color }}
+            className="w-1.5 h-7 rounded-full"
+            style={{ backgroundColor: '#C87A18', opacity: 0.8 }}
           />
           <div>
             <div className="text-xs font-display font-bold tracking-wider text-text-primary">
@@ -131,14 +131,42 @@ function ZoneRow({ zoneKey, stationConfigs, stationMap, selectedId, onSelect, co
 
 function ZoneConnector({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-3 px-6 py-0.5">
-      <div className="flex-1 h-px bg-game-border" />
-      <div className="flex items-center gap-2 px-3 py-1 rounded border border-game-border bg-game-panel/30">
-        <div className="size-1.5 rounded-full bg-accent/50" />
-        <span className="text-[9px] font-mono tracking-widest text-text-muted">{label}</span>
-        <div className="size-1.5 rounded-full bg-accent/50" />
+    <div className="flex items-center gap-3 px-6 py-1">
+      {/* Animated conveyor arrow line */}
+      <div className="flex-1 relative h-4 flex items-center overflow-hidden">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full h-px bg-game-border" />
+        </div>
+        {/* Arrow markers */}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute text-accent/40 font-mono text-xs"
+            style={{ left: `${10 + i * 15}%`, top: '50%', transform: 'translateY(-50%)' }}
+          >
+            ›
+          </div>
+        ))}
       </div>
-      <div className="flex-1 h-px bg-game-border" />
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded border border-accent/30 bg-game-panel/50">
+        <div className="size-1.5 rounded-full bg-accent animate-pulse" />
+        <span className="text-[9px] font-mono tracking-widest text-accent/70">{label}</span>
+        <div className="size-1.5 rounded-full bg-accent animate-pulse" />
+      </div>
+      <div className="flex-1 relative h-4 flex items-center overflow-hidden">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full h-px bg-game-border" />
+        </div>
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute text-accent/40 font-mono text-xs"
+            style={{ left: `${10 + i * 15}%`, top: '50%', transform: 'translateY(-50%)' }}
+          >
+            ›
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

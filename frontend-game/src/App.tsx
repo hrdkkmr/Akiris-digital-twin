@@ -9,6 +9,7 @@ import { GameOverScreen } from './screens/GameOverScreen';
 import { MissionCompleteScreen } from './screens/MissionCompleteScreen';
 import { FactoryOverviewScreen } from './screens/FactoryOverviewScreen';
 import { ScenarioSelectScreen } from './screens/ScenarioSelectScreen';
+import { SupervisorRoom } from './screens/SupervisorRoom';
 
 // Screen transition props — shared so AnimatePresence mode="wait" always has
 // a motion element per screen to track for exit completion.
@@ -28,7 +29,8 @@ export default function App() {
         {screen === 'game'             && <motion.div key="game"      {...T}><ControlRoom /></motion.div>}
         {screen === 'game_over'        && <motion.div key="gameover"  {...T}><GameOverScreen /></motion.div>}
         {screen === 'mission_complete' && <motion.div key="complete"  {...T}><MissionCompleteScreen /></motion.div>}
-        {screen === 'factory_overview' && <motion.div key="overview"  {...T}><FactoryOverviewScreen /></motion.div>}
+        {screen === 'factory_overview' && <motion.div key="overview"    {...T}><FactoryOverviewScreen /></motion.div>}
+        {screen === 'supervisor'       && <motion.div key="supervisor"  {...T}><SupervisorRoom /></motion.div>}
       </AnimatePresence>
     </div>
   );
