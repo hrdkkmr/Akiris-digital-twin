@@ -8,6 +8,7 @@ import { ChevronLeft, Building2 } from 'lucide-react';
 import { useGameStore } from '../game/state/gameStore';
 import { useFactoryStore } from '../game/state/factoryStore';
 import { useEconomyStore } from '../game/state/economyStore';
+import { FactoryMiniMap } from '../components/game/factory/IsometricFactoryFloor';
 
 export function SupervisorRoom() {
   const { navigateTo, setActiveView } = useGameStore((s) => ({
@@ -92,6 +93,7 @@ export function SupervisorRoom() {
             warningCount={warningCount}
             balance={economy.balance}
             onMonitorClick={handleMonitorClick}
+            stations={stations}
           />
         </motion.div>
       </div>
@@ -137,9 +139,10 @@ interface RoomSVGProps {
   warningCount: number;
   balance: number;
   onMonitorClick: (view: 'factory' | 'cctv' | 'sensors') => void;
+  stations: ReturnType<typeof useFactoryStore.getState>['stations'];
 }
 
-function RoomSVG({ healthPct, criticalCount, warningCount, balance, onMonitorClick }: RoomSVGProps) {
+function RoomSVG({ healthPct, criticalCount, warningCount, balance, onMonitorClick, stations }: RoomSVGProps) {
   const alertColor = criticalCount > 0 ? '#EF4444' : warningCount > 0 ? '#F59E0B' : '#22C55E';
 
   return (
@@ -188,36 +191,23 @@ function RoomSVG({ healthPct, criticalCount, warningCount, balance, onMonitorCli
 
       {/* ── MAIN WALL MONITORS (5 screens) ────────── */}
 
-      {/* Monitor 1 — FACTORY OVERVIEW */}
+      {/* Monitor 1 — FACTORY OVERVIEW (live 42-station mini-map) */}
       <g onClick={() => onMonitorClick('factory')} style={{ cursor: 'pointer' }}>
-        <rect x="50" y="40" width="130" height="90" rx="4" fill="#1A2838" stroke="#3A4858" strokeWidth="2" />
-        {/* Screen content */}
-        <rect x="55" y="45" width="120" height="80" rx="2" fill="#0A1420" />
-        {/* Factory floor mini visualization */}
-        {[0,1,2,3,4,5].map((i) => (
-          <rect key={`f1a-${i}`} x={60 + i * 18} y={60} width={12} height={8} rx={1}
-            fill={i === 2 ? '#EF4444' : '#22C55E'} opacity="0.7" />
-        ))}
-        {[0,1,2,3,4,5].map((i) => (
-          <rect key={`f1b-${i}`} x={60 + i * 18} y={75} width={12} height={8} rx={1}
-            fill={i === 4 ? '#F59E0B' : '#22C55E'} opacity="0.7" />
-        ))}
-        {[0,1,2,3,4,5,6,7].map((i) => (
-          <rect key={`f1c-${i}`} x={60 + i * 13} y={90} width={9} height={6} rx={1}
-            fill="#22C55E" opacity="0.6" />
-        ))}
-        {/* Health gauge */}
-        <rect x={60} y={102} width={110} height={4} rx={2} fill="#0A0808" />
-        <rect x={60} y={102} width={Math.max(4, (healthPct / 100) * 110)} height={4} rx={2}
-          fill={healthPct > 70 ? '#22C55E' : healthPct > 40 ? '#F59E0B' : '#EF4444'}
-        />
+        <rect x="50" y="30" width="145" height="110" rx="4" fill="#1A2838" stroke="#3A4858" strokeWidth="2" />
+        <rect x="54" y="34" width="137" height="102" rx="2" fill="#070D14" />
+        {/* Live mini-map embedded via foreignObject */}
+        <foreignObject x="55" y="35" width="135" height="100">
+          <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: '#070D14' }}>
+            <FactoryMiniMap stations={stations} selectedId={null} />
+          </div>
+        </foreignObject>
         {/* Label */}
-        <rect x="50" y="134" width="130" height="18" rx="2" fill="#141008" stroke="#3A4858" strokeWidth="1" />
-        <text x="115" y="146" fill="#B4A882" fontSize="8" fontFamily="monospace" textAnchor="middle" letterSpacing="1">
+        <rect x="50" y="144" width="145" height="18" rx="2" fill="#141008" stroke="#3A4858" strokeWidth="1" />
+        <text x="123" y="156" fill="#B4A882" fontSize="8" fontFamily="monospace" textAnchor="middle" letterSpacing="1">
           FACTORY OVERVIEW
         </text>
-        {/* Hover indicator */}
-        <rect x="50" y="40" width="130" height="112" rx="4" fill="#22C55E" opacity="0.04" />
+        {/* Hover tint */}
+        <rect x="50" y="30" width="145" height="132" rx="4" fill="#22C55E" opacity="0.03" />
       </g>
 
       {/* Monitor 2 — CCTV */}
